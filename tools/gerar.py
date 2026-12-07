@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # CONFIRMAR: o site antigo usa DDD 27 e DDD 73 com o mesmo número
 WHATSAPP = "5527995803342"
-ENDERECO = "Av. Almirante Barroso, 121, Teixeira de Freitas - BA"
 
 
 def whats(texto):
@@ -20,7 +19,7 @@ LINKS = {
     "seguros": whats("Olá! Quero uma cotação de seguro."),
     "consorcios": whats("Olá! Quero saber sobre consórcio."),
     "site": "https://dfesdobrasil.com.br/",
-    "chegar": "https://www.google.com/maps/search/?api=1&query=" + quote("DFES do Brasil, " + ENDERECO),
+    "chegar": "https://share.google/1092Cf8nYbXGnNpPN",  # Perfil da Empresa no Google
     "instagram": "https://www.instagram.com/dfesdobrasil/",
 }
 

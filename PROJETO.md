@@ -14,7 +14,6 @@ Página de links no padrão da Alice do Consórcio e do Dr. César Vilar (skill 
 ## Pendências (07/12/2026)
 - Confirmar o WhatsApp: (27) 99580-3342 (o site antigo mistura DDD 27 e 73).
 - "Conheça o site" aponta para https://dfesdobrasil.com.br/ (site antigo, até o novo ser publicado).
-- "Como chegar" abre uma busca no Google Maps; trocar pelo link do Perfil da Empresa.
 - Fotos vieram do site (antigo e novo): confirmar licença ou trocar por fotos reais.
 - Publicação: domínio, og:image com URL absoluta, pixel da Meta.
 
