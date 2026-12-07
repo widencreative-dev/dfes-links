@@ -1,0 +1,12 @@
+# Hostinger / Apache / LiteSpeed: imagens com cache longo (o ?v= muda quando a imagem muda)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>

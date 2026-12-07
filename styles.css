@@ -1,0 +1,443 @@
+/* Identidade do site da DFES: verde quase preto, off-white, verde da marca, vidro e triângulos. */
+@font-face { font-family: "Bricolage"; src: url("assets/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --noite: #07140d;
+  --noite-2: #0d2016;
+  --papel: #f3f2ec;
+  --tinta: #0c1a12;
+  --verde: #1f8f3a;
+  --verde-claro: #7ed957;
+  --nevoa: #b4c4b9;
+
+  --ar: 989 / 300;              /* mesmas medidas dos cards da Alice */
+  --rad: 8.3% / 27.4%;
+  --step: 1.875s;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --cycle: 7.5s;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+
+html {
+  background: var(--noite);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  font-family: "Bricolage", system-ui, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(110% 45% at 50% -4%, rgba(47, 174, 78, .34), transparent 68%),
+    radial-gradient(90% 40% at 100% 100%, rgba(126, 217, 87, .16), transparent 70%),
+    var(--noite);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* granulado sutil sobre o fundo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* feixes diagonais, os mesmos que aparecem no fundo dos cards */
+.beams { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.beams i {
+  position: absolute;
+  top: -30vh;
+  width: 22vmax;
+  height: 160vh;
+  background: linear-gradient(90deg, transparent, rgba(126, 217, 87, .09), transparent);
+  filter: blur(18px);
+  transform: rotate(24deg);
+  animation: beam 14s ease-in-out infinite alternate;
+}
+.beams i:nth-child(1) { left: -4vmax; }
+.beams i:nth-child(2) { left: 44%; width: 10vmax; animation-delay: -5s; }
+.beams i:nth-child(3) { right: -8vmax; animation-delay: -9s; }
+
+@keyframes beam {
+  from { transform: translateX(-5vw) rotate(24deg); opacity: .45; }
+  to   { transform: translateX(7vw)  rotate(24deg); opacity: 1; }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding:
+    calc(28px + env(safe-area-inset-top)) 16px
+    calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ---------- cabeçalho ---------- */
+.profile { text-align: center; margin-bottom: 28px; }
+
+.seal {
+  position: relative;
+  width: 164px;
+  aspect-ratio: 1;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  animation: seal-in 1s var(--ease-out) both;
+}
+.seal__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 28s linear infinite;
+}
+.seal__ring text {
+  fill: var(--verde-claro);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+.seal__mark {
+  display: grid; place-items: center;
+  width: 116px; height: 116px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 60%, rgba(126, 217, 87, .1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 18px 40px -8px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+}
+.seal__mark svg { width: 62px; margin-top: -6px; }
+
+.profile__name {
+  font-size: clamp(1.55rem, 7.4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  animation: rise .9s .12s var(--ease-out) both;
+}
+.profile__name em { font-style: normal; color: var(--verde-claro); }
+
+.profile__lead {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--nevoa);
+  animation: rise .9s .22s var(--ease-out) both;
+}
+
+/* ---------- cards ---------- */
+.cards { display: grid; gap: 14px; perspective: 900px; }
+
+/* --ar, --rad e --step vêm do HTML gerado pelo layers.py */
+.cards__item {
+  container-type: inline-size;
+  animation: card-in 1s var(--ease-out) both;
+  animation-delay: calc(.3s + var(--i, 0) * .11s);
+}
+
+.card {
+  display: block;
+  border-radius: var(--rad);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .7);
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+.card:active { --s: .97; transition-duration: .12s; }
+.card:focus-visible {
+  --s: 1.04;
+  box-shadow: 0 26px 44px -12px rgba(0, 0, 0, .85);
+}
+
+.card__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ar);
+  container-type: inline-size;   /* 1cqw = 1% da largura do card */
+  overflow: hidden;
+  border-radius: inherit;
+  isolation: isolate;
+  clip-path: inset(0 round var(--rad));
+}
+.card__frame img { display: block; width: 100%; height: 100%; user-select: none; }
+.card__bg { position: absolute; inset: 0; }
+
+/* ---------- camadas de cada card ----------
+   --px / --py (-1 a 1) vêm do mouse; --z é a profundidade de cada camada */
+.card__bg,
+.part {
+  translate: calc(var(--px, 0) * var(--z) * 1cqw) calc(var(--py, 0) * var(--z) * .7cqw);
+  transition: translate .6s var(--ease-out);
+}
+.card__bg { --z: -.5; scale: 1.025; }
+.part     { position: absolute; display: block; pointer-events: none; }
+.icon     { --z: 2.2; }
+.person   { --z: .8; }
+.text     { --z: .35; }
+.button   { --z: .6; }
+
+.button__body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.button__body::after {           /* anel que pulsa em volta do botão */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  border: .35cqw solid var(--halo);
+  opacity: 0;
+}
+
+/* reflexo de luz que atravessa o card da vez */
+.card__frame::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+  mix-blend-mode: soft-light;
+  transform: translateX(-160%) skewX(-18deg);
+  animation: shine var(--cycle) cubic-bezier(.45, 0, .25, 1) infinite;
+  animation-delay: calc(1.6s + var(--i, 0) * var(--step));
+}
+
+/* onda no ponto do toque */
+.ripple {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .65), transparent 68%);
+  animation: ripple .7s var(--ease-out) forwards;
+}
+
+@media (hover: hover) {
+  .card:hover { --s: 1.025; }
+  .card:hover:active { --s: .985; }
+  .card:hover {
+    box-shadow: 0 26px 44px -16px rgba(0, 0, 0, .75);
+  }
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  color: rgba(180, 196, 185, .7);
+  line-height: 1.6;
+}
+
+/* ---------- movimento dos cards ----------
+   A entrada usa translate/scale/rotate; a repetição usa transform.
+   Como são propriedades diferentes, as duas se somam sem conflito. */
+@media (prefers-reduced-motion: no-preference) {
+  /* antes de aparecer na tela, as camadas ficam escondidas */
+  .js .card:not(.is-in) :is(.badge, .person > *, .word, .wipe > span, .button__body) { opacity: 0; }
+
+  .card.is-in .badge {
+    transform-origin: var(--origin);
+    animation:
+      icon-in 1.4s var(--spring) calc(var(--base) + .15s + var(--n) * .15s) both,
+      float var(--float-time) ease-in-out calc(var(--base) + 1.5s + var(--n) * .2s) infinite;
+  }
+
+  .card.is-in .person > * {
+    transform-origin: 50% 100%;
+    animation:
+      person-in 1.15s var(--ease-out) calc(var(--base) + .1s) both,
+      breathe 5s ease-in-out calc(var(--base) + 1.25s) infinite;
+  }
+  .card.is-in .word {
+    animation:
+      word-in .8s var(--spring) calc(var(--base) + .35s + var(--w) * .11s) both,
+      hop var(--cycle) ease-in-out calc(2.5s + var(--i, 0) * var(--step) + var(--w) * .09s) infinite;
+  }
+  .card.is-in .wipe > span {
+    animation: wipe 1s var(--ease-out) calc(var(--base) + .75s) both;
+  }
+  .card.is-in .button__body {
+    animation:
+      button-in .9s var(--spring) calc(var(--base) + 1s) both,
+      pop var(--cycle) var(--ease-out) calc(3s + var(--i, 0) * var(--step)) infinite;
+  }
+  .card.is-in .button__body::after {
+    animation: halo var(--cycle) ease-out calc(3s + var(--i, 0) * var(--step)) infinite;
+  }
+  .card.is-in .button__arrow { animation: nudge 1.25s ease-in-out infinite; }
+}
+
+/* ---------- animações ---------- */
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes seal-in { from { opacity: 0; transform: scale(.7) rotate(-30deg); } }
+@keyframes rise    { from { opacity: 0; transform: translateY(18px); } }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(48px) rotateX(-28deg) scale(.94); }
+}
+@keyframes icon-in {
+  from { opacity: 0; translate: var(--from-x) var(--from-y); scale: .2; rotate: var(--spin); }
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%      { transform: translate(var(--float-x), var(--float-y)) rotate(var(--tilt)) scale(var(--grow)); }
+}
+@keyframes person-in {
+  from { opacity: 0; translate: 6cqw 12cqw; scale: .94; }
+}
+@keyframes breathe {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50%      { transform: translateX(-.7cqw) scale(1.045); }
+}
+@keyframes word-in {
+  from { opacity: 0; translate: -3cqw 5cqw; }
+}
+@keyframes hop {
+  0%, 9%, 100% { transform: translateY(0); }
+  4%           { transform: translateY(-1.5cqw); }
+}
+@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); translate: -2cqw 0; }
+  to   { clip-path: inset(0 0 0 0);    translate: 0 0; }
+}
+@keyframes button-in {
+  from { opacity: 0; scale: .3; translate: 0 5cqw; }
+}
+@keyframes pop {
+  0%, 18%, 100% { transform: scale(1); }
+  4%            { transform: scale(1.13); }
+  8%            { transform: scale(.98); }
+  12%           { transform: scale(1.07); }
+}
+@keyframes halo {
+  0%        { opacity: 0; transform: scale(1); }
+  4%        { opacity: .85; }
+  18%, 100% { opacity: 0; transform: scale(1.28, 1.7); }
+}
+@keyframes nudge {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 45% 0; }
+}
+@keyframes shine {
+  0%        { transform: translateX(-160%) skewX(-18deg); }
+  16%, 100% { transform: translateX(420%)  skewX(-18deg); }
+}
+@keyframes ripple {
+  from { transform: scale(0); opacity: 1; }
+  to   { transform: scale(4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ripple { display: none; }
+}
+
+
+/* ---------- temas dos cards ---------- */
+[data-theme="verde"] {
+  --bg: linear-gradient(112deg, #8fe06a 0 48%, #7ed957 48% 62%, #6bc948 62%);
+  --ink: var(--tinta); --muted: #1d3a26; --btn: var(--noite); --btn-ink: #fff; --halo: var(--verde-claro);
+}
+[data-theme="noite"] {
+  --bg: radial-gradient(55% 110% at 80% 30%, #1f6b38 0%, transparent 72%), linear-gradient(112deg, #0b1d13 0 48%, #12301f 48% 62%, #0d2417 62%);
+  --ink: #fff; --muted: var(--nevoa); --btn: var(--verde-claro); --btn-ink: var(--noite); --halo: var(--verde-claro);
+}
+[data-theme="papel"] {
+  --bg: radial-gradient(60% 120% at 84% 70%, rgba(126, 217, 87, .45) 0%, transparent 70%), linear-gradient(112deg, #fbfaf6 0 48%, #e9e8df 48% 62%, #f3f2ec 62%);
+  --ink: var(--tinta); --muted: #4a5a50; --btn: var(--verde); --btn-ink: #fff; --halo: var(--verde);
+}
+.card__bg { background: var(--bg); }
+/* triângulo da marca atrás das pessoas, como no site */
+.card__bg::after {
+  content: ""; position: absolute; right: 3%; bottom: 0; width: 31%; height: 92%;
+  background: linear-gradient(170deg, rgba(126, 217, 87, .7), rgba(31, 143, 58, .12));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+[data-theme="verde"] .card__bg::after { background: linear-gradient(170deg, rgba(7, 20, 13, .4), rgba(7, 20, 13, .08)); }
+
+/* ---------- textos e botão (cqw = 1% da largura do card) ---------- */
+.copy { left: 4.5%; top: 18%; width: 60%; text-align: center; color: var(--ink); z-index: 2; }
+.title { display: block; font-size: 5.4cqw; font-weight: 700; line-height: 1.15; letter-spacing: -.012em; white-space: nowrap; }
+.word { display: inline-block; }
+.sub { display: block; margin-top: .9cqw; font-size: 2.95cqw; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+.sub > span { display: inline-block; }
+
+.button { left: 16.5%; top: 69%; width: 36%; height: 21%; z-index: 3; }
+.button__face {
+  display: flex; align-items: center; justify-content: center; gap: 1.8cqw;
+  width: 100%; height: 100%; padding-bottom: .3cqw; border-radius: 99px;
+  background: var(--btn); color: var(--btn-ink);
+  font-size: 3.15cqw; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 1.2cqw 2cqw -.6cqw rgba(0, 0, 0, .4);
+}
+.button__arrow { display: inline-block; line-height: 1; }
+
+/* ---------- pessoa ---------- */
+.person { z-index: 1; }
+.person > * { display: block; width: 100%; height: 100%; }
+.person img { filter: drop-shadow(-1cqw .4cqw 2cqw rgba(0, 0, 0, .28)); }
+
+/* painel branco do mapa: a borda coincide com a segunda faixa diagonal (62%) do fundo "areia" */
+.mapa { background: #fbfcfd; clip-path: polygon(28.8% 0, 100% 0, 100% 100%, 0 100%); }
+.mapa__cena { position: relative; }
+.mapa__cena > img { object-fit: cover; filter: none; }
+.mapa__cena > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mapa__sombra { fill: rgba(12, 22, 44, .38); transform-box: fill-box; transform-origin: center; }
+.mapa__pino { filter: drop-shadow(0 4px 5px rgba(80, 10, 10, .3)); }
+@media (prefers-reduced-motion: no-preference) {
+  .card.is-in .mapa__pino { animation: pino 2.4s ease-in-out infinite; }
+  .card.is-in .mapa__sombra { animation: pino-sombra 2.4s ease-in-out infinite; }
+}
+@keyframes pino { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes pino-sombra { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.65); opacity: .55; } }
+
+/* ---------- ícones flutuantes nos cantos ---------- */
+.icon { z-index: 2; aspect-ratio: 1; }
+.badge {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  color: var(--noite); background: radial-gradient(circle at 32% 26%, #d5ffc0, #7ed957 55%, #2f9e44);
+  box-shadow: 0 1.4cqw 2.4cqw -.6cqw rgba(0, 0, 0, .45), inset 0 .3cqw .5cqw rgba(255, 255, 255, .6);
+}
+[data-theme="verde"] .badge:not(.badge--whats) { color: #fff; background: radial-gradient(circle at 32% 26%, #2d6b43, #12301f 60%, #07140d); }
+.badge svg { width: 56%; height: 56%; }
+.badge--whats { color: #fff; background: radial-gradient(circle at 32% 26%, #7ff0a8, #25c15e 55%, #128a42); }
+.badge--instagram { color: #fff; background: radial-gradient(circle at 30% 105%, #fdc468 0%, #e4405f 48%, #8a3ab9 85%); }
+
+.icon--a {
+  left: -1.4%; bottom: -9%; width: 13%;
+  --n: 0; --from-x: -14cqw; --from-y: 10cqw; --spin: -80deg; --origin: 50% 50%;
+  --float-x: .8cqw; --float-y: -1.2cqw; --tilt: 9deg; --grow: 1.13; --float-time: 4.2s;
+}
+.icon--a .badge { filter: blur(.12cqw); }
+
+.card.is-in .mapa > .mapa__cena { transform-origin: 64% 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .card.is-in .mapa > .mapa__cena { animation: mapa-in 1.2s var(--ease-out) var(--base) both, mapa-zoom 8s ease-in-out calc(var(--base) + 1.2s) infinite; }
+}
+.part.mapa { --z: 0; overflow: hidden; }
+@keyframes mapa-in { from { opacity: 0; scale: 1.35; } }
+@keyframes mapa-zoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+/* ---------- painel do card do site ---------- */
+.marca svg { width: 100%; height: 100%; overflow: visible; }
+.marca path { transform-box: fill-box; transform-origin: 50% 66%; }
+@media (prefers-reduced-motion: no-preference) {
+  .card.is-in .marca path { animation: peca 3.6s ease-in-out calc(var(--base) + 1.4s + var(--p) * .35s) infinite; }
+}
+@keyframes peca { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.16); } }
+
+.footer a { color: inherit; }
