@@ -11,7 +11,7 @@
   <meta property="og:description" content="Seguros, consórcios e soluções financeiras.">
   <!-- Ao publicar, troque por uma URL absoluta -->
   <meta property="og:image" content="assets/og.jpg?v=0d0dfe2c">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=41b4a770">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=a5ea2c74">
   <link rel="preload" as="font" type="font/woff2" href="assets/bricolage.woff2" crossorigin>
   <style>
 /* Identidade do site da DFES: verde quase preto, off-white, verde da marca, vidro e triângulos. */
@@ -128,7 +128,7 @@ body::after {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 18px 40px -8px rgba(0, 0, 0, .7);
   -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
 }
-.seal__mark svg { width: 62px; margin-top: -6px; }
+.seal__mark img { width: 62px; height: auto; margin-top: -4px; }
 
 .profile__name {
   font-size: clamp(1.55rem, 7.4vw, 2.35rem);
@@ -450,9 +450,9 @@ body::after {
 
 /* ---------- painel do card do site ---------- */
 .marca svg { width: 100%; height: 100%; overflow: visible; }
-.marca path { transform-box: fill-box; transform-origin: 50% 66%; }
+.marca > span > svg > g { transform-box: view-box; }
 @media (prefers-reduced-motion: no-preference) {
-  .card.is-in .marca path { animation: peca 3.6s ease-in-out calc(var(--base) + 1.4s + var(--p) * .35s) infinite; }
+  .card.is-in .marca > span > svg > g { animation: peca 3.6s ease-in-out calc(var(--base) + 1.4s + var(--p) * .35s) infinite; }
 }
 @keyframes peca { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.16); } }
 
@@ -474,11 +474,7 @@ body::after {
           <text><textPath href="#ring" textLength="524" lengthAdjust="spacing">SEGUROS ▲ CONSÓRCIOS ▲ SOLUÇÕES FINANCEIRAS ▲</textPath></text>
         </svg>
         <span class="seal__mark">
-          <svg viewBox="0 0 100 88" aria-hidden="true">
-            <path fill="#7ed957" d="M50 0 73.5 41h-47Z"/><path fill="#2f9e44" d="M50 0v41H26.5Z" opacity=".55"/>
-            <path fill="#1f8f3a" d="M24.5 45 49 88H0Z"/><path fill="#7ed957" d="M24.5 66 37 88H12Z"/>
-            <path fill="#1f8f3a" d="M75.5 45 100 88H51Z"/><path fill="#7ed957" d="M75.5 66 88 88H63Z"/>
-          </svg>
+          <img src="assets/simbolo.webp?v=9433dc90" width="600" height="490" alt="" draggable="false">
         </span>
       </div>
       <h1 class="profile__name">DFES <em>do Brasil</em></h1>
@@ -525,10 +521,15 @@ body::after {
               <span class="card__frame">
                 <span class="card__bg"></span>
                 <span class="part person marca" style="left:68%;top:12%;width:25%;height:76%">
-                  <span><svg viewBox="0 0 100 88" aria-hidden="true">
-                    <path style="--p:0" fill="#7ed957" d="M50 0 73.5 41h-47Z"/>
-                    <path style="--p:1" fill="#2f9e44" d="M24.5 45 49 88H0Z"/>
-                    <path style="--p:2" fill="#1f8f3a" d="M75.5 45 100 88H51Z"/>
+                  <span><svg viewBox="0 0 1927 1575" aria-hidden="true">
+                    <defs>
+                      <clipPath id="m0"><rect width="1927" height="812"/></clipPath>
+                      <clipPath id="m1"><rect y="812" width="963" height="763"/></clipPath>
+                      <clipPath id="m2"><rect x="963" y="812" width="964" height="763"/></clipPath>
+                    </defs>
+                    <g style="--p:0;transform-origin:963px 500px"><g clip-path="url(#m0)"><image href="assets/simbolo.webp?v=9433dc90" width="1927" height="1575"/></g></g>
+                    <g style="--p:1;transform-origin:450px 1300px"><g clip-path="url(#m1)"><image href="assets/simbolo.webp?v=9433dc90" width="1927" height="1575"/></g></g>
+                    <g style="--p:2;transform-origin:1480px 1300px"><g clip-path="url(#m2)"><image href="assets/simbolo.webp?v=9433dc90" width="1927" height="1575"/></g></g>
                   </svg></span>
                 </span>
                 <span class="part icon icon--a"><span class="badge badge--globo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg></span></span>

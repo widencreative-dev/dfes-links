@@ -46,17 +46,19 @@ CARDS = [
      "sub": "Acompanhe as novidades", "button": "@dfesdobrasil", "art": None},
 ]
 
-LOGO = """<svg viewBox="0 0 100 88" aria-hidden="true">
-            <path fill="#7ed957" d="M50 0 73.5 41h-47Z"/><path fill="#2f9e44" d="M50 0v41H26.5Z" opacity=".55"/>
-            <path fill="#1f8f3a" d="M24.5 45 49 88H0Z"/><path fill="#7ed957" d="M24.5 66 37 88H12Z"/>
-            <path fill="#1f8f3a" d="M75.5 45 100 88H51Z"/><path fill="#7ed957" d="M75.5 66 88 88H63Z"/>
-          </svg>"""
+LOGO = """<img src="assets/simbolo.webp" width="600" height="490" alt="" draggable="false">"""
 
-MARCA = """<span class="part person marca" style="left:68%;top:12%;width:25%;height:76%">
-                  <span><svg viewBox="0 0 100 88" aria-hidden="true">
-                    <path style="--p:0" fill="#7ed957" d="M50 0 73.5 41h-47Z"/>
-                    <path style="--p:1" fill="#2f9e44" d="M24.5 45 49 88H0Z"/>
-                    <path style="--p:2" fill="#1f8f3a" d="M75.5 45 100 88H51Z"/>
+_IMG = '<image href="assets/simbolo.webp" width="1927" height="1575"/>'
+MARCA = f"""<span class="part person marca" style="left:68%;top:12%;width:25%;height:76%">
+                  <span><svg viewBox="0 0 1927 1575" aria-hidden="true">
+                    <defs>
+                      <clipPath id="m0"><rect width="1927" height="812"/></clipPath>
+                      <clipPath id="m1"><rect y="812" width="963" height="763"/></clipPath>
+                      <clipPath id="m2"><rect x="963" y="812" width="964" height="763"/></clipPath>
+                    </defs>
+                    <g style="--p:0;transform-origin:963px 500px"><g clip-path="url(#m0)">{_IMG}</g></g>
+                    <g style="--p:1;transform-origin:450px 1300px"><g clip-path="url(#m1)">{_IMG}</g></g>
+                    <g style="--p:2;transform-origin:1480px 1300px"><g clip-path="url(#m2)">{_IMG}</g></g>
                   </svg></span>
                 </span>"""
 
@@ -145,7 +147,7 @@ PAGE = f"""<!doctype html>
   <meta property="og:description" content="Seguros, consórcios e soluções financeiras.">
   <!-- Ao publicar, troque por uma URL absoluta -->
   <meta property="og:image" content="assets/og.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/bricolage.woff2" crossorigin>
   <style>
 {{CSS}}
