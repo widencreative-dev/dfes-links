@@ -15,6 +15,6 @@ Página de links no padrão da Alice do Consórcio e do Dr. César Vilar (skill 
 - Confirmar o WhatsApp: (27) 99580-3342 (o site antigo mistura DDD 27 e 73).
 - "Conheça o site" aponta para https://dfesdobrasil.com.br/ (site antigo, até o novo ser publicado).
 - Fotos vieram do site (antigo e novo): confirmar licença ou trocar por fotos reais.
-- Publicação: domínio, og:image com URL absoluta, pixel da Meta.
+- Publicação: domínio, og:image com URL absoluta, pixel da Meta (instalado em 09/12/2026, ID 2125312181447299).
 
 Repositório: https://github.com/widencreative-dev/dfes-links (privado, branch main).
